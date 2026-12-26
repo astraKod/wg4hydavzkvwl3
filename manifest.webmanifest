@@ -1,0 +1,15 @@
+{
+  "name": "Фокус — план недели",
+  "short_name": "Фокус",
+  "description": "Планировщик недели и банк идей",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070a18",
+  "theme_color": "#070a18",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

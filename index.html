@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фокус — план недели</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#070a18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="styles.css?v=68">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+<body>
+
+<div class="galaxy" aria-hidden="true">
+  <div class="nebula"></div>
+  <canvas class="sky" id="sky"></canvas>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">Ф</div>
+    <div>
+      <div class="brand-title">Фокус</div>
+      <div class="brand-sub">Задачи без лимита · пн–пт</div>
+    </div>
+  </div>
+
+  <nav class="week-nav">
+    <button class="icon-btn" id="prevWeek" title="Прошлая неделя (Alt+←)">‹</button>
+    <button class="week-label" id="weekLabel" title="Перейти к текущей неделе"></button>
+    <button class="icon-btn" id="nextWeek" title="Следующая неделя (Alt+→)">›</button>
+  </nav>
+
+  <div class="top-actions">
+    <div class="idea-trash" id="ideaTrash" title="Перетащи сюда, чтобы удалить" aria-label="Удалить">🗑 <span>Удалить</span></div>
+    <div class="week-progress" id="weekProgress" title="Выполнено задач">
+      <svg viewBox="0 0 36 36" class="ring">
+        <circle class="ring-bg" cx="18" cy="18" r="15"></circle>
+        <circle class="ring-fill" id="ringFill" cx="18" cy="18" r="15"></circle>
+      </svg>
+      <span id="ringText">0/15</span>
+    </div>
+    <button class="btn ghost sync-btn" id="syncBtn" title="Синхронизация" data-state="unauth">☁</button>
+    <button class="btn ghost" id="menuBtn" title="Настройки">⚙</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="globals panel-section" id="secGlobals" data-section="globals">
+    <div class="globals-head">
+      <span class="section-grip" draggable="true" data-section-grip="globals" title="Переместить раздел">⠿</span>
+      <h2>Глобальные цели</h2>
+      <span class="muted">Направления и подидеи — перетаскивай сюда задачи и идеи</span>
+    </div>
+    <div class="global-grid" id="globalGoals"></div>
+    <form class="global-add" id="globalAdd">
+      <input class="search" id="globalTitle" maxlength="160" placeholder="Новая глобальная цель…">
+      <button class="btn primary" type="submit">Добавить цель</button>
+    </form>
+  </section>
+
+  <section class="panel-section" id="secBoard" data-section="board">
+    <div class="board-head">
+      <span class="section-grip" draggable="true" data-section-grip="board" title="Переместить раздел">⠿</span>
+      <h2>Дни недели</h2>
+      <div class="board-hint">Сколько угодно задач · перетаскивай между днями</div>
+      <button class="btn back-today" id="backToday" type="button" hidden>↩ Сегодня</button>
+    </div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <section class="drafts-wrap panel-section" id="secDrafts" data-section="drafts">
+    <div class="board-head">
+      <span class="section-grip" draggable="true" data-section-grip="drafts" title="Переместить раздел">⠿</span>
+      <h2>Наброски</h2>
+      <div class="board-hint">Без даты · перетащи в день, чтобы запланировать, или верни задачу сюда</div>
+    </div>
+    <form class="draft-add" id="draftAdd">
+      <input class="search" id="draftTitle" maxlength="180" placeholder="Что хочется сделать, но пока не решил когда…">
+      <button class="btn primary" type="submit">Добавить</button>
+    </form>
+    <div class="drafts" id="drafts"></div>
+  </section>
+
+  <section class="panel-section" id="secIdeas" data-section="ideas">
+    <div class="ideas-group" id="ideasGroup">
+      <div class="ideas-head">
+        <span class="section-grip" draggable="true" data-section-grip="ideas" title="Переместить раздел">⠿</span>
+        <button class="ideas-toggle" id="ideasToggle" type="button" aria-expanded="true" title="Свернуть идеи">
+          <span class="ideas-caret">⌄</span>
+          <span class="ideas-title">💡 Идеи</span>
+          <span class="pill" id="ideasCount">0</span>
+        </button>
+        <div class="filters" id="ideaFilters"></div>
+      </div>
+
+      <div class="ideas-body" id="ideasBody">
+        <form class="idea-add" id="ideaAdd">
+          <div class="idea-add-row">
+            <input class="search" id="ideaSearch" placeholder="Поиск по идеям…">
+            <select class="search" id="ideaCat" aria-label="Категория"></select>
+          </div>
+          <div class="idea-add-row">
+            <input class="search" id="ideaTitle" maxlength="160" placeholder="Своя идея — Enter, чтобы сохранить">
+            <button class="btn primary" type="submit">Добавить</button>
+          </div>
+        </form>
+        <div class="idea-list" id="ideaList"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="modal-back" id="modalBack" hidden>
+  <div class="modal" id="modal"></div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="sync-config.js?v=68"></script>
+<script src="seed.js?v=68"></script>
+<script src="app.js?v=68"></script>
+<script src="sync.js?v=68"></script>
+</body>
+</html>
